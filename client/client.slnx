@@ -1,0 +1,5 @@
+﻿<Solution>
+  <Project Path="Lemurian.csproj" />
+  <Project Path="Lemurian.Tests.csproj" />
+  <Project Path="Assembly-CSharp-Editor.csproj" />
+</Solution>

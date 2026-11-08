@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "022c0736-3966-46d2-a56c-f3f90755c839",
+  "status": "current",
+  "command": "deliver",
+  "type": "workflow",
+  "input": "/Users/kunci115/Documents/GitHub/Lemurian/docs/diagrams/story-pipeline.workflow.json",
+  "output": "/Users/kunci115/Documents/GitHub/Lemurian/docs/diagrams/story-pipeline.html",
+  "specification": {
+    "sha256": "bc2b3cc1a3c5b9df0516158ed7bf539c37962d117a859e3da660a392be1fedc3",
+    "bytes": 2494
+  },
+  "artifact": {
+    "sha256": "82e94bf24a57d8606975da36ed0fa88dc74ec4e7fe39fae1a0b45da6b6a2efaf",
+    "bytes": 839189
+  }
+}

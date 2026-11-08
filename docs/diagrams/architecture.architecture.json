@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Lemurian Technical Architecture",
+    "output": "docs/diagrams/architecture.html",
+    "visual_preset": "blueprint",
+    "animation": "trace"
+  },
+  "components": [
+    { "id": "client", "type": "external", "label": "Unity Client", "sublabel": "intent only, dumb screen", "pos": [38, 300], "size": [138, 62], "tag": "untrusted" },
+    { "id": "cdn", "type": "cloud", "label": "Asset CDN", "sublabel": "zone prefetch", "pos": [38, 110], "size": [138, 60] },
+    { "id": "gateway", "type": "security", "label": "Gateway", "sublabel": "encrypt + seq + rate limit", "pos": [270, 300], "size": [150, 62], "tag": "rust" },
+    { "id": "auth", "type": "backend", "label": "Auth Service", "sublabel": "accounts + sessions", "pos": [270, 110], "size": [150, 60], "tag": "rust" },
+    { "id": "zone", "type": "backend", "label": "Zone Servers", "sublabel": "authoritative sim, 20 Hz", "pos": [520, 300], "size": [150, 62], "tag": "rust" },
+    { "id": "war", "type": "backend", "label": "War Service", "sublabel": "Tide War, Dreaming Vein", "pos": [520, 500], "size": [150, 62], "tag": "rust" },
+    { "id": "redis", "type": "database", "label": "Redis", "sublabel": "sessions + hot state", "pos": [770, 200], "size": [138, 62] },
+    { "id": "postgres", "type": "database", "label": "PostgreSQL", "sublabel": "item ledger, characters", "pos": [770, 400], "size": [138, 62] },
+    { "id": "admin", "type": "security", "label": "Admin / GM Service", "sublabel": "2FA, roles, audit log", "pos": [770, 580], "size": [150, 62], "tag": "separate" },
+    { "id": "telemetry", "type": "external", "label": "Telemetry + Cheat Detection", "sublabel": "trade graph, behavior", "pos": [1010, 300], "size": [190, 66] }
+  ],
+  "boundaries": [
+    { "kind": "security-group", "label": "Trusted server side", "wraps": ["gateway", "auth", "zone", "war", "redis", "postgres", "admin"], "pad": 20 }
+  ],
+  "connections": [
+    { "from": "client", "to": "gateway", "label": "UDP input / snapshots", "variant": "emphasis" },
+    { "from": "client", "to": "cdn", "label": "assets", "variant": "dashed" },
+    { "from": "gateway", "to": "auth", "label": "login", "variant": "security" },
+    { "from": "gateway", "to": "zone", "label": "validated intent", "variant": "emphasis" },
+    { "from": "zone", "to": "war", "label": "chip + kill events", "labelAt": [595, 431] },
+    { "from": "zone", "to": "redis", "label": "hot state" },
+    { "from": "zone", "to": "postgres", "label": "atomic txns" },
+    { "from": "war", "to": "postgres", "label": "treasury, ranks" },
+    { "from": "admin", "to": "postgres", "label": "audited edits", "variant": "security" },
+    { "from": "zone", "to": "telemetry", "label": "events", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "rose", "title": "Trust Rule", "items": ["Client sends intent only", "Server owns position, damage, drops", "Speed, replay and NaN input rejected"] },
+    { "dot": "cyan", "title": "Anti-Dupe", "items": ["Items are ledger rows with unique IDs", "Trade is one DB transaction", "Transfer graph feeds RMT detection"] },
+    { "dot": "emerald", "title": "GM Safety", "items": ["No GM commands in client", "Separate admin service with 2FA", "Every action in audit log"] }
+  ]
+}

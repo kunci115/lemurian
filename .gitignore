@@ -1,0 +1,27 @@
+target/
+.archify/
+.DS_Store
+# Unity
+client/Library/
+client/Temp/
+client/Logs/
+client/obj/
+client/UserSettings/
+client/*.csproj
+client/*.sln
+build/
+assets-src/
+
+# Character avatars are VRoid Studio exports under their own license; they stay on the
+# developer's machine and are never redistributed. Without them the client falls back
+# to its procedural bodies.
+client/Assets/StreamingAssets/Characters/*.vrm
+client/Assets/StreamingAssets/Characters/*.vrm.meta
+
+# Tooling scratch kept in its own repository.
+skills/
+
+# Local test/report output.
+r.xml
+t.log
+shots/

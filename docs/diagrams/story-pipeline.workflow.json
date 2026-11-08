@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "Story-Driven Development Pipeline",
+    "output": "docs/diagrams/story-pipeline.html",
+    "animation": "trace"
+  },
+  "lanes": [
+    { "id": "story", "label": "Story" },
+    { "id": "design", "label": "Game Design" },
+    { "id": "server", "label": "Rust Server" },
+    { "id": "client", "label": "Unity Client" },
+    { "id": "test", "label": "Playtest", "variant": "exception" }
+  ],
+  "phases": [
+    { "id": "write", "label": "Write", "fromCol": 0, "toCol": 1 },
+    { "id": "build", "label": "Build", "fromCol": 2, "toCol": 3, "variant": "emphasis" },
+    { "id": "prove", "label": "Prove", "fromCol": 4, "toCol": 5, "variant": "dashed" }
+  ],
+  "mainPath": ["beat", "canon", "spec", "rule", "present", "bot", "feel"],
+  "nodes": [
+    { "id": "beat", "lane": "story", "col": 0, "type": "frontend", "label": "Story Beat", "sublabel": "scene or conflict" },
+    { "id": "canon", "lane": "story", "col": 1, "type": "security", "label": "Canon Check", "sublabel": "world bible", "tag": "gate" },
+    { "id": "spec", "lane": "design", "col": 1, "type": "backend", "label": "Feature Spec", "sublabel": "quest, skill, zone" },
+    { "id": "rule", "lane": "server", "col": 2, "type": "backend", "label": "Server Rule", "sublabel": "authoritative logic", "tag": "tested" },
+    { "id": "present", "lane": "client", "col": 3, "type": "frontend", "label": "Presentation", "sublabel": "art, VFX, UI" },
+    { "id": "bot", "lane": "test", "col": 4, "type": "cloud", "label": "Bot Test", "sublabel": "headless client" },
+    { "id": "feel", "lane": "test", "col": 5, "type": "external", "label": "Human Playtest", "sublabel": "true to story?" },
+    { "id": "rework", "lane": "story", "col": 5, "type": "messagebus", "label": "Revise Story", "sublabel": "stuck? ask for ideas" }
+  ],
+  "edges": [
+    { "from": "beat", "to": "canon" },
+    { "from": "canon", "to": "spec", "variant": "emphasis", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "spec", "to": "rule", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "rule", "to": "present", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "present", "to": "bot", "route": "drop", "fromSide": "bottom", "toSide": "top" },
+    { "from": "bot", "to": "feel" },
+    { "from": "feel", "to": "rework", "label": "not yet", "variant": "dashed", "route": "drop", "fromSide": "top", "toSide": "bottom" }
+  ]
+}

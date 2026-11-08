@@ -1,0 +1,9 @@
+[package]
+name = "botclient"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+protocol = { path = "../protocol" }
+content = { path = "../content" }
+tokio.workspace = true

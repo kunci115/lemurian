@@ -1,0 +1,15 @@
+# Local development database for Lemurian characters (never use these credentials anywhere else).
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: lemurian-postgres
+    environment:
+      POSTGRES_USER: lemurian
+      POSTGRES_PASSWORD: lemurian_dev
+      POSTGRES_DB: lemurian
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - lemurian_pg:/var/lib/postgresql/data
+volumes:
+  lemurian_pg:

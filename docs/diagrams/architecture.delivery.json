@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "receiptId": "84cb2e77-10af-4282-a545-141a672ece67",
+  "status": "current",
+  "command": "deliver",
+  "type": "architecture",
+  "input": "/Users/kunci115/Documents/GitHub/Lemurian/docs/diagrams/architecture.architecture.json",
+  "output": "/Users/kunci115/Documents/GitHub/Lemurian/docs/diagrams/architecture.html",
+  "specification": {
+    "sha256": "7a8dcb550a91688e97c7567eb65a96a48c298a7deee9c0da8c607d39a60d8756",
+    "bytes": 3299
+  },
+  "artifact": {
+    "sha256": "30c2abcbe85042671ce4edf4587543664326f7a67d5620b8dfe1b43598e445ae",
+    "bytes": 848592
+  }
+}
